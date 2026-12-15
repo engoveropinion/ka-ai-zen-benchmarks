@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/engoveropinion/ka-ai-zen-benchmarks/blob/main/ledger/calibration_schema.json",
+  "title": "ka.AI.zen calibration snapshot",
+  "description": "One season of the public weekly grading record, pre-kickoff forecast commitments and ledger chain heads, exported from https://www.engineeringoveropinion.com/api/v1/aeo/evaluation-proof. Every field is an allowlisted public figure; no player id, row id, build id or storage identifier is carried.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "source",
+    "season",
+    "status",
+    "shadow_mode",
+    "graded_weeks",
+    "weeks",
+    "forecast_commitments",
+    "ledger_chain"
+  ],
+  "properties": {
+    "schema": {
+      "const": "ka-ai-zen.calibration_snapshot.v1"
+    },
+    "source": {
+      "type": "string"
+    },
+    "season": {
+      "type": "integer"
+    },
+    "generated_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "READ",
+        "UNREADABLE"
+      ],
+      "description": "UNREADABLE means the record could not be read; it is never reported as zero weeks"
+    },
+    "shadow_mode": {
+      "type": "boolean",
+      "description": "true: the platform recommends and records, and never acts on a fantasy platform"
+    },
+    "graded_weeks": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "total_evaluated_predictions": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "weeks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "week",
+          "status",
+          "graded",
+          "evaluated_count",
+          "rmse_overall",
+          "revision",
+          "revision_count"
+        ],
+        "properties": {
+          "week": {
+            "type": "integer"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "graded": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "evaluated_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "rmse_overall": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "root-mean-square error in fantasy points per player-week"
+          },
+          "rmse_by_position": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "n_by_position": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "mae_overall": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "mean absolute error in fantasy points"
+          },
+          "signed_bias_overall": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "mean of (projection - actual); negative means under-projection"
+          },
+          "abs_error_p10": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "abs_error_p50": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "abs_error_p90": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "misses_filed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "idp_misses_filed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "miss_threshold_fp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "frozen_forecasts": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "game_level_forecasts": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "grading_basis": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "revision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "the newest revision of this week's grade; earlier revisions are kept, never overwritten"
+          },
+          "revision_count": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "regraded": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "forecast_commitments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "weeks"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "weeks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "week": {
+                "type": "integer"
+              },
+              "blend_version": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "pre_kickoff_forecast_sha256": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "lowercase hex SHA-256"
+              },
+              "committed_row_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "committed_at_utc": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "first_kickoff_utc": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "digest_schema": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verification": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "ledger_chain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "chained_entry_count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "all_chains_verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "chain_heads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "season": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "head_row_hash": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "lowercase hex SHA-256"
+              },
+              "chained_entry_count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "verified": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "latest_anchor": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "manifest_sha256": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "lowercase hex SHA-256"
+            },
+            "status": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "anchored_at_utc": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "transparency_head_row_hash": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "lowercase hex SHA-256"
+            },
+            "transparency_chained_row_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "object_lock_mode": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
